@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good to Gnome</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --linen:#F2EDE4;
+  --linen-dk:#E8E0D4;
+  --navy:#1B2A3B;
+  --teal:#2AADA0;
+  --teal-lt:#4ECFB5;
+  --coral:#E8845A;
+  --gold:#E8C87A;
+  --rose:#C0356A;
+  --mauve:#9A6AB0;
+  --moss:#4A5C45;
+  --outline:#2A1A10;
+  --mono:'Space Mono',monospace;
+  --serif:'Playfair Display',serif;
+}
+body{background:var(--linen);color:var(--outline);font-family:var(--mono);overflow-x:hidden;}
+
+/* pixel scanlines */
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:repeating-linear-gradient(0deg,rgba(42,26,16,0.025) 0px,rgba(42,26,16,0.025) 1px,transparent 1px,transparent 3px);pointer-events:none;z-index:100;}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 40px;border-bottom:2.5px solid var(--outline);background:var(--linen);position:sticky;top:0;z-index:50;}
+.nav-logo{font-family:var(--mono);font-size:13px;color:var(--outline);font-weight:700;letter-spacing:0.08em;}
+.nav-logo span{color:var(--teal);}
+.nav-links{display:flex;gap:24px;}
+.nav-links a{font-size:10px;color:var(--outline);text-decoration:none;letter-spacing:0.08em;opacity:0.6;transition:opacity 0.2s;}
+.nav-links a:hover{opacity:1;color:var(--teal);}
+.nav-btn{font-family:var(--mono);font-size:10px;font-weight:700;background:var(--outline);color:var(--linen);border:2px solid var(--outline);padding:7px 14px;cursor:pointer;letter-spacing:0.06em;transition:background 0.15s;}
+.nav-btn:hover{background:var(--navy);}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:48px 40px;gap:40px;border-bottom:2.5px solid var(--outline);}
+.hero-studio{font-size:9px;letter-spacing:0.18em;color:var(--teal);margin-bottom:12px;}
+.hero-title{font-family:var(--serif);font-size:clamp(42px,5.5vw,72px);line-height:0.95;color:var(--outline);margin-bottom:6px;}
+.hero-title span{color:var(--teal);}
+.hero-sub{font-size:11px;color:var(--moss);letter-spacing:0.1em;margin-bottom:16px;font-style:italic;}
+.hero-desc{font-size:11px;line-height:1.8;color:var(--outline);opacity:0.75;max-width:400px;margin-bottom:24px;}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;}
+.btn-primary{font-family:var(--mono);font-size:10px;font-weight:700;background:var(--outline);color:var(--linen);border:2px solid var(--outline);padding:10px 20px;cursor:pointer;letter-spacing:0.06em;transition:transform 0.1s;}
+.btn-primary:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--teal);}
+.btn-secondary{font-family:var(--mono);font-size:10px;background:transparent;color:var(--outline);border:2px solid var(--outline);padding:10px 20px;cursor:pointer;letter-spacing:0.06em;transition:transform 0.1s;}
+.btn-secondary:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--outline);}
+.hero-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.tag{font-size:8px;letter-spacing:0.08em;padding:3px 7px;border:1.5px solid var(--outline);color:var(--outline);opacity:0.6;}
+
+/* HERO RIGHT — game screen */
+.hero-right{display:flex;justify-content:center;}
+.game-screen{background:var(--navy);border:2.5px solid var(--outline);padding:16px;width:100%;max-width:340px;box-shadow:6px 6px 0 var(--outline);}
+.screen-bar{display:flex;gap:5px;margin-bottom:12px;}
+.sdot{width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.3);}
+.alien-wrap{display:flex;justify-content:center;align-items:flex-end;padding:12px 0 8px;border-bottom:1.5px solid rgba(255,255,255,0.08);margin-bottom:10px;}
+.alien-wrap img{mix-blend-mode:screen;image-rendering:pixelated;}
+.alien-label{font-size:8px;color:var(--teal);letter-spacing:0.12em;text-align:center;margin-bottom:8px;}
+.dialog{background:#0A1828;border:1.5px solid var(--teal);padding:9px 11px;font-size:10px;line-height:1.6;color:var(--linen);margin-bottom:8px;}
+.dialog::before{content:'ALIEN >';color:var(--teal-lt);font-size:9px;display:block;margin-bottom:3px;}
+.cursor{display:inline-block;width:7px;height:11px;background:var(--teal-lt);margin-left:2px;animation:blink 1s step-end infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.stat{background:#0A1828;border:1.5px solid rgba(255,255,255,0.06);padding:6px 8px;text-align:center;}
+.stat-lbl{font-size:7px;color:var(--teal);letter-spacing:0.06em;display:block;}
+.stat-val{font-size:13px;font-weight:700;}
+
+/* SECTIONS */
+section{padding:56px 40px;border-bottom:2.5px solid var(--outline);}
+.sec-label{font-size:9px;letter-spacing:0.16em;color:var(--teal);margin-bottom:10px;opacity:0.8;}
+.sec-title{font-family:var(--serif);font-size:clamp(26px,3.5vw,44px);color:var(--outline);margin-bottom:20px;line-height:1.1;}
+.sec-title span{color:var(--teal);}
+
+/* PROBLEM */
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.problem-card{background:var(--linen-dk);border:2px solid var(--outline);padding:18px;position:relative;}
+.problem-card::before{content:attr(data-num);position:absolute;top:-11px;left:14px;font-size:9px;background:var(--linen);color:var(--teal);padding:0 6px;letter-spacing:0.1em;border:1px solid var(--teal);}
+.problem-head{font-size:12px;font-weight:700;color:var(--outline);margin-bottom:6px;margin-top:6px;}
+.problem-body{font-size:10px;color:var(--outline);opacity:0.65;line-height:1.7;}
+
+/* GAME LOOP */
+.loop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.loop-card{background:var(--linen-dk);border:2px solid var(--outline);padding:20px;border-top:4px solid var(--outline);}
+.loop-card.teal{border-top-color:var(--teal);}
+.loop-card.coral{border-top-color:var(--coral);}
+.loop-card.gold{border-top-color:var(--gold);}
+.loop-card.rose{border-top-color:var(--rose);}
+.loop-card-title{font-size:12px;font-weight:700;color:var(--outline);margin-bottom:6px;}
+.loop-card-body{font-size:10px;color:var(--outline);opacity:0.65;line-height:1.7;margin-bottom:10px;}
+.loop-badge{font-size:8px;font-family:var(--mono);padding:2px 7px;border:1.5px solid var(--outline);display:inline-block;letter-spacing:0.06em;}
+
+/* MARKET */
+.market-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.market-stat{background:var(--linen-dk);border:2px solid var(--outline);padding:18px 14px;text-align:center;}
+.market-num{font-family:var(--serif);font-size:30px;color:var(--teal);display:block;margin-bottom:4px;}
+.market-label{font-size:9px;color:var(--outline);opacity:0.6;line-height:1.5;letter-spacing:0.04em;}
+
+/* BUSINESS MODEL */
+.model-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.model-card{background:var(--linen-dk);border:2px solid var(--outline);padding:18px;}
+.model-title{font-size:12px;font-weight:700;color:var(--outline);margin-bottom:4px;}
+.model-price{font-size:18px;color:var(--coral);font-family:var(--mono);margin-bottom:6px;font-weight:700;}
+.model-desc{font-size:10px;color:var(--outline);opacity:0.65;line-height:1.6;}
+
+/* STUDIO */
+.studio-box{background:var(--linen-dk);border:2.5px solid var(--outline);padding:28px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;box-shadow:5px 5px 0 var(--outline);}
+.studio-name{font-family:var(--serif);font-size:26px;color:var(--outline);margin-bottom:6px;}
+.studio-tagline{font-size:10px;color:var(--teal);letter-spacing:0.08em;margin-bottom:14px;font-style:italic;}
+.studio-desc{font-size:10px;color:var(--outline);opacity:0.7;line-height:1.8;}
+.studio-handle{font-size:11px;color:var(--teal);letter-spacing:0.08em;margin-bottom:6px;font-weight:700;}
+.studio-link{font-size:9px;color:var(--outline);opacity:0.5;text-decoration:none;letter-spacing:0.06em;}
+.studio-link:hover{opacity:1;color:var(--teal);}
+
+/* ASK */
+.ask-box{background:var(--outline);border:2.5px solid var(--outline);padding:48px;text-align:center;position:relative;box-shadow:6px 6px 0 var(--teal);}
+.ask-box::before{content:'★ SEEKING EARLY PARTNERS ★';position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--linen);color:var(--teal);font-size:9px;padding:0 12px;letter-spacing:0.14em;border:1px solid var(--teal);}
+.ask-title{font-family:var(--serif);font-size:32px;color:var(--linen);margin-bottom:8px;}
+.ask-sub{font-size:10px;color:var(--teal-lt);letter-spacing:0.1em;margin-bottom:12px;}
+.ask-desc{font-size:11px;color:var(--linen);opacity:0.75;line-height:1.8;max-width:480px;margin:0 auto 24px;}
+.ask-btn{font-family:var(--mono);font-size:11px;font-weight:700;background:var(--linen);color:var(--outline);border:2px solid var(--linen);padding:12px 30px;cursor:pointer;letter-spacing:0.08em;transition:transform 0.1s;}
+.ask-btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--teal);}
+
+/* FOOTER */
+footer{padding:24px 40px;display:flex;align-items:center;justify-content:space-between;border-top:2px solid rgba(42,26,16,0.15);}
+.footer-logo{font-size:11px;color:var(--outline);letter-spacing:0.08em;opacity:0.6;}
+.footer-copy{font-size:9px;color:var(--outline);opacity:0.4;letter-spacing:0.06em;}
+
+/* ANIMATIONS */
+@keyframes slideUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.hero-left>*{animation:slideUp 0.5s ease both;}
+.hero-left>*:nth-child(1){animation-delay:0.05s;}
+.hero-left>*:nth-child(2){animation-delay:0.1s;}
+.hero-left>*:nth-child(3){animation-delay:0.15s;}
+.hero-left>*:nth-child(4){animation-delay:0.2s;}
+.hero-left>*:nth-child(5){animation-delay:0.25s;}
+.hero-left>*:nth-child(6){animation-delay:0.3s;}
+.alien-wrap{animation:float 3s ease-in-out infinite;}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+  .hero{grid-template-columns:1fr;padding:32px 20px;}
+  .hero-right{display:none;}
+  .problem-grid,.market-grid{grid-template-columns:1fr 1fr;}
+  .loop-grid,.model-grid{grid-template-columns:1fr;}
+  .studio-box{grid-template-columns:1fr;}
+  nav{padding:12px 20px;}
+  section{padding:40px 20px;}
+  .ask-box{padding:32px 20px;}
+  footer{padding:20px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">GOOD TO <span>GNOME</span></div>
+  <div class="nav-links">
+    <a href="#problem">The Problem</a>
+    <a href="#game">Gameplay</a>
+    <a href="#market">Market</a>
+    <a href="#model">Business</a>
+  </div>
+  <button class="nav-btn">FOLLOW LAUNCH ↗</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-studio">COMMON GROUND STUDIO PRESENTS</div>
+    <h1 class="hero-title">Good to<br><span>Gnome</span></h1>
+    <div class="hero-sub">figure it out as you go</div>
+    <p class="hero-desc">A life skills simulation game for young adults. You play as Alien — an extraterrestrial who crash-landed on Earth, mistook garden gnomes for humans, and now has to figure out how to exist here while waiting to go home.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">WISHLIST THE GAME</button>
+      <button class="btn-secondary">WATCH TRAILER →</button>
+    </div>
+    <div class="hero-tags">
+      <span class="tag">COZY GAMING</span>
+      <span class="tag">LIFE SKILLS</span>
+      <span class="tag">HEALTH-ADJACENT</span>
+      <span class="tag">PIXEL ART</span>
+      <span class="tag">IADL FRAMEWORK</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="game-screen">
+      <div class="screen-bar">
+        <div class="sdot" style="background:#E8845A;"></div>
+        <div class="sdot" style="background:#E8C87A;"></div>
+        <div class="sdot" style="background:#4ECFB5;"></div>
+      </div>
+      <div class="alien-wrap">
+        <img id="alien-img" src="" alt="Alien character" width="120" height="120" style="mix-blend-mode:screen;image-rendering:pixelated;">
+      </div>
+      <div class="alien-label">ALIEN · earth day 3 · name pending</div>
+      <div class="dialog">
+        "Humans require something called an SSN to exist. Research continues.<span class="cursor"></span>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><span class="stat-lbl">HUMAN INDEX</span><span class="stat-val" style="color:#E8C87A;">1/8</span></div>
+        <div class="stat"><span class="stat-lbl">CHARM</span><span class="stat-val" style="color:#C0356A;">24</span></div>
+        <div class="stat"><span class="stat-lbl">RECTANGLES</span><span class="stat-val" style="color:#4ECFB5;">$40</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="sec-label">// THE PROBLEM</div>
+  <h2 class="sec-title">Nobody teaches you<br>how to <span>actually</span> live.</h2>
+  <div class="problem-grid">
+    <div class="problem-card" data-num="01 · NOT KNOWING">
+      <div class="problem-head">Life skills gaps are a public health issue</div>
+      <div class="problem-body">Financial stress is one of the top predictors of poor mental and physical health outcomes in young adults 18–26.</div>
+    </div>
+    <div class="problem-card" data-num="02 · THE GAP">
+      <div class="problem-head">School doesn't cover it</div>
+      <div class="problem-body">IADLs — instrumental activities of daily living — are clinically recognized health outcomes. No curriculum addresses them.</div>
+    </div>
+    <div class="problem-card" data-num="03 · THE SHAME">
+      <div class="problem-head">Not knowing feels personal</div>
+      <div class="problem-body">The barrier isn't access to information — it's shame. Existing tools lecture. Good to Gnome laughs with you instead.</div>
+    </div>
+  </div>
+</section>
+
+<section id="game">
+  <div class="sec-label">// CORE GAME LOOP</div>
+  <h2 class="sec-title">Learning that doesn't<br><span>feel like</span> learning.</h2>
+  <div class="loop-grid">
+    <div class="loop-card teal">
+      <div class="loop-card-title">Explore Maplewood</div>
+      <div class="loop-card-body">Top-down cozy world. Each location is a real life task: DMV, apartment complex, bank, grocery store, health clinic. Unlock new areas as Alien collects credentials.</div>
+      <span class="loop-badge">WORLD MAP</span>
+    </div>
+    <div class="loop-card coral">
+      <div class="loop-card-title">Complete the Human To-Do List</div>
+      <div class="loop-card-body">Get an SSN. Sign a lease. Open a bank account. Each task is a mini-game that teaches a real skill — built on OT's IADL clinical framework.</div>
+      <span class="loop-badge">IADL FRAMEWORK</span>
+    </div>
+    <div class="loop-card gold">
+      <div class="loop-card-title">Earn Human Index Badges</div>
+      <div class="loop-card-body">Badges are binary proof of life tasks completed. The Existent. The Dweller. The Banker. The Provisioned. Badges unlock access — not punishment for missing them.</div>
+      <span class="loop-badge">HUMAN INDEX</span>
+    </div>
+    <div class="loop-card rose">
+      <div class="loop-card-title">Build Charm Points</div>
+      <div class="loop-card-body">Charm is earned through good choices within tasks. High charm means easier paths. Low charm means the longer road — not the wrong one. No punishment, just consequence.</div>
+      <span class="loop-badge">CHARM SYSTEM</span>
+    </div>
+  </div>
+</section>
+
+<section id="market">
+  <div class="sec-label">// THE OPPORTUNITY</div>
+  <h2 class="sec-title">A real gap.<br><span>Real numbers.</span></h2>
+  <div class="market-grid">
+    <div class="market-stat">
+      <span class="market-num">~30M</span>
+      <span class="market-label">young adults 18–26 navigating independent living in the US</span>
+    </div>
+    <div class="market-stat">
+      <span class="market-num">700K+</span>
+      <span class="market-label">young adults with IDD aging out of school support systems annually</span>
+    </div>
+    <div class="market-stat">
+      <span class="market-num">$3.6B</span>
+      <span class="market-label">cozy gaming market in 2023 and growing — nobody has done this yet</span>
+    </div>
+    <div class="market-stat">
+      <span class="market-num">72%</span>
+      <span class="market-label">of Gen Z feel unprepared for financial independence</span>
+    </div>
+  </div>
+</section>
+
+<section id="model">
+  <div class="sec-label">// BUSINESS MODEL</div>
+  <h2 class="sec-title">Four ways<br><span>to grow.</span></h2>
+  <div class="model-grid">
+    <div class="model-card">
+      <div class="model-title">Consumer App</div>
+      <div class="model-price">$4.99 / mo</div>
+      <div class="model-desc">Free to start. Premium unlocks full task library, city expansions, and side quest packs.</div>
+    </div>
+    <div class="model-card">
+      <div class="model-title">Institutional License</div>
+      <div class="model-price">$12–18 / user</div>
+      <div class="model-desc">Licensed to schools, transition programs, and OT clinics. Recurring predictable revenue. Highest-need users often play at no cost.</div>
+    </div>
+    <div class="model-card">
+      <div class="model-title">Clinical Track</div>
+      <div class="model-price">$29 / user</div>
+      <div class="model-desc">OT-integrated version with progress reporting for providers. Designed to sit alongside clinical workflows — not replace them.</div>
+    </div>
+    <div class="model-card">
+      <div class="model-title">DLC + Expansions</div>
+      <div class="model-price">$1.99–$4.99</div>
+      <div class="model-desc">New city maps, task packs, seasonal side quests. Modular engine means content scales without proportional headcount.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">// THE STUDIO</div>
+  <h2 class="sec-title">Made by a designer<br>who <span>believes</span> in this.</h2>
+  <div class="studio-box">
+    <div>
+      <div class="studio-name">Common Ground Studio</div>
+      <div class="studio-tagline">"From research to illustration, design grounded in narrative."</div>
+      <div class="studio-desc">Common Ground Studio is an independent design practice founded by Valencia Arline — designer, illustrator, and visual communicator based in Austin, TX. The studio works at the intersection of health communication, narrative design, and visual equity. Good to Gnome is the studio's first game concept, developed as a capstone project in partnership with the UT Design in Health program and Dell Medical School.</div>
+    </div>
+    <div>
+      <div class="studio-handle">@valenciajarline</div>
+      <a href="https://valenciajarline.myportfolio.com" class="studio-link">valenciajarline.myportfolio.com ↗</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-bottom:64px;">
+  <div class="sec-label">// THE ASK</div>
+  <h2 class="sec-title">Ready to invest in<br><span>the game nobody built yet?</span></h2>
+  <div class="ask-box">
+    <div class="ask-title">Good to Gnome</div>
+    <div class="ask-sub">SEED ROUND OPEN · AUSTIN, TX · 2026</div>
+    <p class="ask-desc">We're seeking early partners — investors, institutional collaborators, and OT/health system pilots — to bring Good to Gnome from concept to launch. The cozy gaming market is ready. The health need is urgent. The hat stays on.</p>
+    <button class="ask-btn">GET IN TOUCH</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">GOOD TO GNOME · © 2026 COMMON GROUND STUDIO</div>
+  <div class="footer-copy">MADE IN AUSTIN, TX · DESIGN IN HEALTH · UT AUSTIN</div>
+</footer>
+
+<script>
+// embed pixel art character
+const img = document.getElementById('alien-img');
+img.src = 'Photoroom_20260421_134147.PNG';
+img.onerror = function() {
+  // fallback: draw pixel alien on canvas
+  this.style.display = 'none';
+  const cv = document.createElement('canvas');
+  cv.width = 60; cv.height = 80;
+  cv.style.width = '120px'; cv.style.height = '160px';
+  cv.style.imageRendering = 'pixelated';
+  this.parentNode.insertBefore(cv, this);
+  const c = cv.getContext('2d');
+  // simple gnome fallback
+  const P = {h:'#E8604A',hd:'#C04030',sk:'#E8C0A8',br:'#7A4838',tu:'#7AAA50',pn:'#2A5070',sh:'#E890A8',ol:'#1B1008',w:'#F5EFE8',g:'#E8C87A'};
+  function px(x,y,col){c.fillStyle=col;c.fillRect(x,y,2,2);}
+  // hat
+  for(let i=0;i<12;i++) for(let j=0;j<20;j++) if(j<20-i*0.8) px(24+i-6,j,P.h);
+  // face
+  for(let i=6;i<18;i++) for(let j=20;j<32;j++) px(i*2,j,P.sk);
+  // body
+  for(let i=4;i<20;i++) for(let j=32;j<48;j++) px(i*2,j,P.tu);
+};
+</script>
+</body>
+</html>
